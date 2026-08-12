@@ -1,0 +1,1966 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JAHN.exe 💜 | Birthday Edition</title>
+
+<style>
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Trebuchet MS", sans-serif;
+    color:#4b286d;
+    overflow-x:hidden;
+
+    background:
+        radial-gradient(circle at 10% 10%, #ffffff 0%, transparent 20%),
+        radial-gradient(circle at 90% 20%, #e3ccff 0%, transparent 25%),
+        radial-gradient(circle at 50% 90%, #ead9ff 0%, transparent 25%),
+        linear-gradient(135deg,#eee0ff,#d6bcfa,#f7edff);
+
+    transition:background .7s,color .7s;
+}
+
+
+/* NIGHT MODE */
+
+body.night{
+    color:#eee3ff;
+
+    background:
+        radial-gradient(circle at 20% 20%,#442968 0%,transparent 25%),
+        radial-gradient(circle at 80% 10%,#2b1745 0%,transparent 30%),
+        linear-gradient(135deg,#140c20,#251239,#160d25);
+}
+
+body.night .glass,
+body.night .card,
+body.night .box,
+body.night .mini-card,
+body.night .memory,
+body.night .friend,
+body.night .book,
+body.night .letter{
+    background:rgba(43,23,60,.72);
+    color:#eee3ff;
+}
+
+body.night h1,
+body.night h2,
+body.night h3{
+    color:#d8baff;
+}
+
+
+/* =====================================================
+   CUSTOM CURSOR
+===================================================== */
+
+.cursor-heart{
+    position:fixed;
+    pointer-events:none;
+    font-size:16px;
+    z-index:9999;
+    animation:cursorFloat 1s forwards;
+}
+
+@keyframes cursorFloat{
+    from{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+    to{
+        opacity:0;
+        transform:translateY(-35px) scale(.4);
+    }
+}
+
+
+/* =====================================================
+   FLOATING PARTICLES
+===================================================== */
+
+.particle{
+    position:fixed;
+    pointer-events:none;
+    z-index:0;
+    opacity:.6;
+    animation:particleFloat linear infinite;
+}
+
+@keyframes particleFloat{
+
+    0%{
+        transform:translateY(100vh) rotate(0);
+        opacity:0;
+    }
+
+    15%{
+        opacity:.7;
+    }
+
+    85%{
+        opacity:.7;
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+nav{
+    position:fixed;
+    top:15px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:1000;
+
+    width:min(92%,1000px);
+
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+
+    padding:12px;
+
+    background:rgba(255,255,255,.55);
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.8);
+    border-radius:50px;
+
+    box-shadow:0 10px 35px rgba(80,40,120,.15);
+}
+
+nav a{
+    text-decoration:none;
+    color:#7040a0;
+    font-weight:bold;
+    padding:9px 15px;
+    border-radius:30px;
+    transition:.3s;
+    font-size:14px;
+}
+
+nav a:hover{
+    background:#8d5cc2;
+    color:white;
+    transform:translateY(-2px);
+}
+
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+section{
+    position:relative;
+    z-index:2;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:120px 25px 70px;
+}
+
+.glass{
+    background:rgba(255,255,255,.68);
+    backdrop-filter:blur(20px);
+    border:2px solid rgba(255,255,255,.8);
+    box-shadow:0 25px 70px rgba(80,40,120,.2);
+}
+
+.card{
+    max-width:1000px;
+    width:100%;
+    padding:70px 40px;
+    border-radius:45px;
+    animation:heroAppear 1.2s ease;
+}
+
+@keyframes heroAppear{
+
+    from{
+        opacity:0;
+        transform:translateY(50px) scale(.9);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.crown{
+    font-size:70px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+h1{
+    font-size:clamp(50px,10vw,105px);
+    color:#7040a0;
+    text-shadow:5px 5px 0 #dfc8ff;
+    margin:15px 0;
+}
+
+.hero-subtitle{
+    max-width:720px;
+    margin:20px auto;
+    font-size:20px;
+    line-height:1.8;
+}
+
+.badge{
+    display:inline-block;
+    padding:13px 25px;
+    background:#8d5cc2;
+    color:white;
+    border-radius:50px;
+    font-weight:bold;
+    margin:15px;
+    box-shadow:0 8px 20px rgba(112,64,160,.25);
+}
+
+button{
+    border:none;
+    background:linear-gradient(135deg,#8d5cc2,#b17ce1);
+    color:white;
+    padding:15px 27px;
+    border-radius:50px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 8px 22px rgba(112,64,160,.25);
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-4px) scale(1.04);
+}
+
+section:not(.hero){
+    padding:110px 25px;
+}
+
+.section-title{
+    text-align:center;
+    color:#7040a0;
+    font-size:45px;
+    margin-bottom:18px;
+}
+
+.section-intro{
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 50px;
+    font-size:18px;
+    line-height:1.8;
+}
+
+
+/* =====================================================
+   BIRTHDAY LETTER
+===================================================== */
+
+.letter-section{
+    display:flex;
+    justify-content:center;
+}
+
+.letter{
+    max-width:850px;
+    width:100%;
+    padding:45px;
+    border-radius:35px;
+    background:rgba(255,255,255,.76);
+    box-shadow:0 20px 55px rgba(80,40,120,.16);
+}
+
+.letter-content{
+    display:none;
+    margin-top:30px;
+    padding:30px;
+    background:#f8f0ff;
+    border-radius:25px;
+    line-height:1.9;
+    font-size:18px;
+    animation:fadeIn .7s;
+}
+
+.letter-content.show{
+    display:block;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* =====================================================
+   FAVORITES
+===================================================== */
+
+.grid{
+    max-width:1100px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(230px,1fr));
+
+    gap:25px;
+}
+
+.mini-card{
+    padding:35px 25px;
+    text-align:center;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.75);
+
+    box-shadow:0 15px 40px rgba(80,40,120,.13);
+
+    transition:.35s;
+}
+
+.mini-card:hover{
+    transform:translateY(-10px) rotate(1deg);
+}
+
+.icon{
+    font-size:50px;
+    margin-bottom:18px;
+}
+
+.mini-card h3{
+    color:#7040a0;
+    font-size:23px;
+    margin-bottom:12px;
+}
+
+.mini-card p{
+    line-height:1.7;
+}
+
+
+/* =====================================================
+   FRIENDS
+===================================================== */
+
+.friends-section{
+    background:rgba(255,255,255,.18);
+}
+
+.friend{
+    padding:30px;
+    text-align:center;
+    background:rgba(255,255,255,.75);
+    border-radius:30px;
+    box-shadow:0 12px 35px rgba(80,40,120,.13);
+    transition:.3s;
+}
+
+.friend:hover{
+    transform:scale(1.04);
+}
+
+.friend-avatar{
+    width:85px;
+    height:85px;
+    margin:auto auto 15px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    font-size:38px;
+
+    background:linear-gradient(135deg,#d7b7fa,#f1e5ff);
+}
+
+.friend h3{
+    color:#7040a0;
+    margin-bottom:10px;
+}
+
+
+/* =====================================================
+   BOOKS
+===================================================== */
+
+.book{
+    padding:30px;
+    background:rgba(255,255,255,.76);
+    border-radius:28px;
+    box-shadow:0 12px 35px rgba(80,40,120,.13);
+    transition:.35s;
+}
+
+.book:hover{
+    transform:translateY(-10px) rotate(-1deg);
+}
+
+.book-cover{
+    height:180px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+
+    background:linear-gradient(135deg,#b98ce5,#ead8ff);
+
+    font-size:24px;
+    font-weight:bold;
+    color:white;
+
+    margin-bottom:20px;
+}
+
+.book p{
+    line-height:1.7;
+}
+
+
+/* =====================================================
+   CHAOS SECTION
+===================================================== */
+
+.chaos{
+    text-align:center;
+}
+
+.chaos-box{
+    max-width:900px;
+    margin:auto;
+    padding:50px 30px;
+
+    background:rgba(255,255,255,.75);
+    border-radius:40px;
+
+    box-shadow:0 20px 60px rgba(80,40,120,.16);
+}
+
+.chaos-meter{
+    height:28px;
+    max-width:650px;
+    margin:30px auto;
+
+    background:#eadcff;
+    border-radius:50px;
+    overflow:hidden;
+}
+
+.chaos-fill{
+    height:100%;
+    width:87%;
+
+    background:linear-gradient(
+        90deg,
+        #a977d1,
+        #7040a0,
+        #c08ae8
+    );
+
+    border-radius:50px;
+
+    animation:chaosPulse 2s infinite;
+}
+
+@keyframes chaosPulse{
+
+    0%,100%{
+        filter:brightness(1);
+    }
+
+    50%{
+        filter:brightness(1.3);
+    }
+}
+
+#chaosText{
+    font-size:23px;
+    font-weight:bold;
+    margin:20px;
+    min-height:35px;
+}
+
+
+/* =====================================================
+   MEMORY WALL
+===================================================== */
+
+.memory{
+    background:rgba(255,255,255,.76);
+    padding:30px;
+    border-radius:30px;
+    box-shadow:0 12px 35px rgba(80,40,120,.13);
+    transition:.3s;
+}
+
+.memory:hover{
+    transform:translateY(-8px);
+}
+
+.memory-number{
+    font-size:14px;
+    color:#a074c9;
+    font-weight:bold;
+}
+
+.memory h3{
+    margin:12px 0;
+    color:#7040a0;
+}
+
+.memory p{
+    line-height:1.7;
+}
+
+
+/* =====================================================
+   RANDOM JAHN GENERATOR
+===================================================== */
+
+.generator{
+    text-align:center;
+}
+
+.fact-box{
+    max-width:700px;
+    margin:30px auto;
+    padding:35px;
+
+    background:rgba(255,255,255,.78);
+
+    border-radius:30px;
+
+    font-size:22px;
+    line-height:1.7;
+
+    min-height:100px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+
+/* =====================================================
+   SECRET GIFT
+===================================================== */
+
+.gift-section{
+    text-align:center;
+}
+
+.gift{
+    font-size:120px;
+    cursor:pointer;
+    display:inline-block;
+
+    animation:giftFloat 2s infinite;
+
+    transition:.3s;
+}
+
+.gift:hover{
+    transform:scale(1.2) rotate(5deg);
+}
+
+@keyframes giftFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+.gift-message{
+    display:none;
+    max-width:650px;
+    margin:30px auto;
+    padding:30px;
+    background:rgba(255,255,255,.78);
+    border-radius:30px;
+    line-height:1.8;
+    font-size:19px;
+}
+
+.gift-message.show{
+    display:block;
+    animation:fadeIn .7s;
+}
+
+
+/* =====================================================
+   FINAL
+===================================================== */
+
+.final{
+    text-align:center;
+    background:rgba(112,64,160,.13);
+}
+
+.final h2{
+    color:#7040a0;
+    font-size:50px;
+    margin-bottom:25px;
+}
+
+.final p{
+    max-width:750px;
+    margin:auto;
+    font-size:20px;
+    line-height:1.9;
+}
+
+
+/* =====================================================
+   MUSIC PLAYER
+===================================================== */
+
+.music-player{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    z-index:1000;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:10px;
+
+    background:rgba(255,255,255,.75);
+    backdrop-filter:blur(15px);
+
+    border-radius:50px;
+
+    box-shadow:0 10px 30px rgba(80,40,120,.2);
+}
+
+.music-player button{
+    padding:11px 16px;
+    font-size:14px;
+}
+
+.music-status{
+    font-size:13px;
+    font-weight:bold;
+}
+
+
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+
+.reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:opacity .8s,transform .8s;
+}
+
+.reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer{
+    text-align:center;
+    padding:35px;
+    color:#7040a0;
+    font-weight:bold;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:650px){
+
+    nav{
+        width:95%;
+        gap:3px;
+    }
+
+    nav a{
+        font-size:11px;
+        padding:7px 9px;
+    }
+
+    .card{
+        padding:50px 20px;
+    }
+
+    .hero-subtitle{
+        font-size:17px;
+    }
+
+    .section-title{
+        font-size:34px;
+    }
+
+    .letter{
+        padding:25px;
+    }
+
+    .music-player{
+        bottom:10px;
+        right:10px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav>
+
+<a href="#home">🏠 Home</a>
+<a href="#universe">✨ Universe</a>
+<a href="#friends">👯 Friends</a>
+<a href="#books">📚 Books</a>
+<a href="#chaos">💥 Chaos</a>
+<a href="#memories">📸 Memories</a>
+<a href="#final">💜 Finale</a>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero" id="home">
+
+<div class="card glass">
+
+<div class="crown">👑</div>
+
+<div class="badge">
+✨ AUGUST 12: JAHN DAY ✨
+</div>
+
+<h1>
+HAPPY BIRTHDAY<br>
+JAHN! 💜
+</h1>
+
+<p class="hero-subtitle">
+
+Welcome to the official digital archive of
+<strong>Jahn™</strong>.
+
+One part stylish icon.
+One part caring human.
+One part anime enthusiast.
+One part book lover.
+One part K-drama protagonist.
+
+And somehow...
+
+<strong>100% chaos.</strong> 😭💜
+
+</p>
+
+<button onclick="openLetter()">
+💌 OPEN YOUR LETTER
+</button>
+
+<br><br>
+
+<button onclick="toggleNight()">
+🌙 CHANGE THE VIBE
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LETTER
+===================================================== -->
+
+<section class="letter-section" id="letter">
+
+<div class="letter glass reveal">
+
+<h2 class="section-title">
+💌 A Letter For Jahn
+</h2>
+
+<p class="section-intro">
+Because apparently one birthday wish wasn't enough.
+</p>
+
+<div id="letterContent" class="letter-content">
+
+<strong>Dear Jahn, 💜</strong>
+
+<br><br>
+
+Happy Birthday to one of the most beautiful,
+stylish and genuinely caring people I've ever seen. 🥹
+
+<br><br>
+
+You somehow manage to have the energy of a main character,
+the taste of someone who owns the world's best playlist,
+the personality of someone who belongs in an anime,
+and the chaos level of an entire friend group combined. 😭
+
+<br><br>
+
+I hope this year gives you countless reasons to smile,
+people who make you feel loved,
+memories that make you laugh randomly months later,
+and enough happiness to fill approximately 900 K-drama episodes.
+
+<br><br>
+
+Keep being you.
+
+The stylish you.
+The caring you.
+The chaotic you.
+The book-loving you.
+The anime-loving you.
+
+<br><br>
+
+<strong>
+Happy Birthday, Jahn. 👑💜
+You deserve the absolute best.
+</strong>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     UNIVERSE
+===================================================== -->
+
+<section id="universe">
+
+<h2 class="section-title">
+💜 THE JAHN CINEMATIC UNIVERSE
+</h2>
+
+<p class="section-intro">
+A scientific investigation into the things that make Jahn...
+well, Jahn.
+</p>
+
+
+<div class="grid">
+
+
+<div class="mini-card reveal">
+
+<div class="icon">🎧</div>
+
+<h3>Olivia Rodrigo</h3>
+
+<p>
+The soundtrack to the emotional,
+dramatic and occasionally questionable
+chapters of life.
+</p>
+
+</div>
+
+
+<div class="mini-card reveal">
+
+<div class="icon">🪽</div>
+
+<h3>Anime</h3>
+
+<p>
+JJK. Spy × Family. Tokyo Revengers.
+At this point, Jahn practically lives
+inside an anime opening.
+</p>
+
+</div>
+
+
+<div class="mini-card reveal">
+
+<div class="icon">🎬</div>
+
+<h3>K-Dramas</h3>
+
+<p>
+Drama? Romance? Plot twists?
+Beautiful cinematography?
+Yes. Put it on.
+</p>
+
+</div>
+
+
+<div class="mini-card reveal">
+
+<div class="icon">💎</div>
+
+<h3>Style Icon</h3>
+
+<p>
+One of the most stylish people I've ever seen.
+The outfits simply refuse to miss.
+</p>
+
+</div>
+
+
+<div class="mini-card reveal">
+
+<div class="icon">💗</div>
+
+<h3>Big Heart</h3>
+
+<p>
+Behind all the chaos is someone
+who genuinely cares about the people
+around her.
+</p>
+
+</div>
+
+
+<div class="mini-card reveal">
+
+<div class="icon">🪻</div>
+
+<h3>Lavender Energy</h3>
+
+<p>
+Soft, pretty, dreamy and somehow
+still capable of causing absolute chaos.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FRIENDS
+===================================================== -->
+
+<section class="friends-section" id="friends">
+
+<h2 class="section-title">
+👯 THE FRIENDS DEPARTMENT
+</h2>
+
+<p class="section-intro">
+Because no Jahn storyline would be complete without
+the people who witness the chaos firsthand.
+</p>
+
+
+<div class="grid">
+
+
+<div class="friend reveal">
+
+<div class="friend-avatar">
+👯
+</div>
+
+<h3>The Besties</h3>
+
+<p>
+The people who know the lore,
+the backstory, the embarrassing moments,
+and somehow still stayed.
+</p>
+
+</div>
+
+
+<div class="friend reveal">
+
+<div class="friend-avatar">
+😂
+</div>
+
+<h3>The Chaos Crew</h3>
+
+<p>
+Responsible for approximately
+87% of the questionable decisions.
+</p>
+
+</div>
+
+
+<div class="friend reveal">
+
+<div class="friend-avatar">
+🫶
+</div>
+
+<h3>The Comfort People</h3>
+
+<p>
+The ones who can turn a terrible day
+into something worth laughing about.
+</p>
+
+</div>
+
+
+<div class="friend reveal">
+
+<div class="friend-avatar">
+🤝
+</div>
+
+<h3>The Forever Ones</h3>
+
+<p>
+The people who stay through every
+season, plot twist and character arc.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     BOOKS
+===================================================== -->
+
+<section id="books">
+
+<h2 class="section-title">
+📚 THE JAHN LIBRARY
+</h2>
+
+<p class="section-intro">
+For the quiet moments between all the chaos.
+</p>
+
+
+<div class="grid">
+
+
+<div class="book reveal">
+
+<div class="book-cover">
+📖<br>
+THE CURRENT<br>
+CHAPTER
+</div>
+
+<h3>Chapter: Another Year Older</h3>
+
+<p>
+A brand-new chapter filled with new memories,
+new stories and hopefully significantly
+less unnecessary stress.
+</p>
+
+</div>
+
+
+<div class="book reveal">
+
+<div class="book-cover">
+🌙<br>
+MIDNIGHT<br>
+THOUGHTS
+</div>
+
+<h3>Late Night Edition</h3>
+
+<p>
+For the nights spent reading, thinking,
+listening to music and accidentally staying
+up way later than planned.
+</p>
+
+</div>
+
+
+<div class="book reveal">
+
+<div class="book-cover">
+💜<br>
+THE MAIN<br>
+CHARACTER
+</div>
+
+<h3>The Jahn Chronicles</h3>
+
+<p>
+A story about style, friendship, caring,
+chaos and somehow making everything
+look effortlessly cool.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CHAOS
+===================================================== -->
+
+<section class="chaos" id="chaos">
+
+<h2 class="section-title">
+💥 CHAOS LEVEL: JAHN
+</h2>
+
+<p class="section-intro">
+A completely scientifically accurate measurement.
+Probably.
+</p>
+
+
+<div class="chaos-box reveal">
+
+<h2>Current Chaos Reading</h2>
+
+<div class="chaos-meter">
+
+<div class="chaos-fill"></div>
+
+</div>
+
+<div id="chaosText">
+87% CHAOS
+</div>
+
+<button onclick="increaseChaos()">
+💥 INCREASE CHAOS
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RANDOM JAHN GENERATOR
+===================================================== -->
+
+<section class="generator">
+
+<h2 class="section-title">
+🎲 JAHN FACT GENERATOR
+</h2>
+
+<p class="section-intro">
+Press the button. Receive completely unofficial Jahn lore.
+</p>
+
+
+<div class="fact-box" id="factBox">
+
+Click the button below to reveal a fact. 👀
+
+</div>
+
+
+<button onclick="randomFact()">
+🎲 GENERATE LORE
+</button>
+
+</section>
+
+
+
+<!-- =====================================================
+     MEMORIES
+===================================================== -->
+
+<section id="memories">
+
+<h2 class="section-title">
+📸 THE MEMORY WALL
+</h2>
+
+<p class="section-intro">
+Some moments deserve their own little museum.
+</p>
+
+
+<div class="grid">
+
+
+<div class="memory reveal">
+
+<div class="memory-number">
+MEMORY #001
+</div>
+
+<h3>The First Laugh</h3>
+
+<p>
+That moment when a completely normal conversation
+somehow turned into something neither of you
+could stop laughing about.
+</p>
+
+</div>
+
+
+<div class="memory reveal">
+
+<div class="memory-number">
+MEMORY #002
+</div>
+
+<h3>The Random Adventure</h3>
+
+<p>
+No plan. No preparation.
+Just vibes and questionable decisions.
+Classic.
+</p>
+
+</div>
+
+
+<div class="memory reveal">
+
+<div class="memory-number">
+MEMORY #003
+</div>
+
+<h3>The Inside Joke</h3>
+
+<p>
+Makes absolutely zero sense to everyone else.
+Makes perfect sense to the people involved.
+</p>
+
+</div>
+
+
+<div class="memory reveal">
+
+<div class="memory-number">
+MEMORY #004
+</div>
+
+<h3>The “Remember When...”</h3>
+
+<p>
+The kind of memory that randomly resurfaces
+months later and immediately causes laughter.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SECRET GIFT
+===================================================== -->
+
+<section class="gift-section">
+
+<h2 class="section-title">
+🎁 THERE'S A GIFT HERE...
+</h2>
+
+<p class="section-intro">
+But you'll have to find out what happens when you click it.
+</p>
+
+
+<div class="gift" onclick="openGift()">
+🎁
+</div>
+
+
+<div class="gift-message" id="giftMessage">
+
+<strong>
+YOU FOUND IT!!! 🎉
+</strong>
+
+<br><br>
+
+Your gift contains:
+
+<br><br>
+
+💜 Infinite happiness<br>
+✨ Unlimited good memories<br>
+🎧 Perfect playlists<br>
+📚 Books you'll love<br>
+🎬 K-dramas with zero filler<br>
+🪽 Anime with immaculate openings<br>
+👯 Friends who stay<br>
+🪻 Lavender skies<br>
+🎀 And one absolutely incredible year
+
+<br><br>
+
+<strong>
+Unfortunately, the gift box itself was too large
+to fit inside the website. 😭
+</strong>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FINAL
+===================================================== -->
+
+<section class="final" id="final">
+
+<h2>
+🌙 THE FINAL EPISODE
+</h2>
+
+<p>
+
+Jahn,
+
+<br><br>
+
+I hope this new chapter of your life is filled with
+the kind of happiness that sneaks up on you.
+
+The kind that happens during random conversations,
+late-night laughs, books you can't put down,
+songs you replay too many times,
+anime episodes you absolutely should have stopped watching,
+and moments with friends that become memories.
+
+<br><br>
+
+I hope you continue being one of the
+<strong>most stylish, caring and unforgettable people</strong>
+ever.
+
+<br><br>
+
+And most importantly...
+
+<br><br>
+
+<strong>
+NEVER STOP BEING CHAOTIC. 💥
+</strong>
+
+<br><br>
+
+Because honestly?
+
+The world would be significantly less fun without it.
+
+<br><br>
+
+🎂 <strong>HAPPY BIRTHDAY, JAHN!!!</strong> 🎂
+
+<br><br>
+
+💜 🪻 ✨ 🎀 👑 🎧 📚 🎬 🪽 👯 💥
+
+</p>
+
+<br><br>
+
+<button onclick="celebrate()">
+🎉 ACTIVATE BIRTHDAY CHAOS
+</button>
+
+</section>
+
+
+
+<footer>
+
+Made with 💜, questionable amounts of CSS,
+and approximately 847 thoughts about Jahn.
+
+<br><br>
+
+<strong>JAHN.EXE HAS SUCCESSFULLY LOADED. ✨</strong>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MUSIC PLAYER
+     NO MP3 REQUIRED
+===================================================== -->
+
+<div class="music-player">
+
+<span class="music-status" id="musicStatus">
+🎵 Music: OFF
+</span>
+
+<button onclick="toggleMusic()">
+▶ PLAY
+</button>
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   PARTICLES
+===================================================== */
+
+const particleSymbols = [
+    "✦","✧","💜","🪻","✨","·"
+];
+
+for(let i=0;i<35;i++){
+
+    const p=document.createElement("div");
+
+    p.className="particle";
+
+    p.innerText=
+        particleSymbols[
+            Math.floor(Math.random()*particleSymbols.length)
+        ];
+
+    p.style.left=Math.random()*100+"vw";
+
+    p.style.fontSize=
+        (10+Math.random()*18)+"px";
+
+    p.style.animationDuration=
+        (7+Math.random()*10)+"s";
+
+    p.style.animationDelay=
+        (-Math.random()*15)+"s";
+
+    document.body.appendChild(p);
+}
+
+
+/* =====================================================
+   CURSOR SPARKLES
+===================================================== */
+
+document.addEventListener("mousemove",(e)=>{
+
+    if(Math.random()>0.78){
+
+        const heart=document.createElement("div");
+
+        heart.className="cursor-heart";
+
+        heart.innerText=
+            ["💜","✦","✨","🪻"][
+                Math.floor(Math.random()*4)
+            ];
+
+        heart.style.left=e.clientX+"px";
+        heart.style.top=e.clientY+"px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },1000);
+    }
+
+});
+
+
+/* =====================================================
+   LETTER
+===================================================== */
+
+function openLetter(){
+
+    const letter=
+        document.getElementById("letterContent");
+
+    letter.classList.toggle("show");
+
+    letter.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+
+    createHearts(15);
+}
+
+
+/* =====================================================
+   NIGHT MODE
+===================================================== */
+
+function toggleNight(){
+
+    document.body.classList.toggle("night");
+
+}
+
+
+/* =====================================================
+   RANDOM FACTS
+===================================================== */
+
+const facts=[
+
+"Jahn has main-character energy even when she's doing absolutely nothing. 👑",
+
+"Jahn can somehow make chaos look stylish. 💎",
+
+"Her playlist probably has enough emotional damage to power a small city. 🎧",
+
+"Jahn's caring personality is secretly one of her strongest superpowers. 💗",
+
+"Somewhere, an anime character is wondering why Jahn hasn't joined their universe yet. 🪽",
+
+"Jahn + friends + one questionable idea = instant chaos. 💥",
+
+"Her life deserves a soundtrack, an opening sequence and at least 12 seasons. 🎬",
+
+"She can probably turn a completely normal day into a core memory. ✨",
+
+"Official scientific conclusion: Jahn is extremely iconic. 🪻",
+
+"Jahn has successfully unlocked another year of being fabulous. 🎀"
+
+];
+
+
+function randomFact(){
+
+    const box=document.getElementById("factBox");
+
+    box.style.opacity="0";
+
+    setTimeout(()=>{
+
+        box.innerText=
+            facts[
+                Math.floor(Math.random()*facts.length)
+            ];
+
+        box.style.opacity="1";
+
+    },250);
+
+}
+
+
+/* =====================================================
+   CHAOS METER
+===================================================== */
+
+let chaos=87;
+
+function increaseChaos(){
+
+    chaos+=Math.floor(Math.random()*6)+2;
+
+    if(chaos>100){
+        chaos=100;
+    }
+
+    document.querySelector(".chaos-fill")
+        .style.width=chaos+"%";
+
+    document.getElementById("chaosText")
+        .innerText=
+        chaos+"% CHAOS";
+
+    createHearts(8);
+
+}
+
+
+/* =====================================================
+   GIFT
+===================================================== */
+
+function openGift(){
+
+    const gift=
+        document.getElementById("giftMessage");
+
+    gift.classList.toggle("show");
+
+    createHearts(25);
+
+}
+
+
+/* =====================================================
+   CONFETTI / HEARTS
+===================================================== */
+
+function createHearts(amount){
+
+    const symbols=[
+        "💜",
+        "💖",
+        "🪻",
+        "✨",
+        "🎀",
+        "🌸",
+        "💟"
+    ];
+
+    for(let i=0;i<amount;i++){
+
+        const h=document.createElement("div");
+
+        h.style.position="fixed";
+        h.style.bottom="-30px";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=
+            (15+Math.random()*25)+"px";
+
+        h.style.zIndex="9999";
+        h.style.pointerEvents="none";
+
+        h.innerText=
+            symbols[
+                Math.floor(Math.random()*symbols.length)
+            ];
+
+        h.style.animation=
+            "rise "+(3+Math.random()*3)+"s linear forwards";
+
+        document.body.appendChild(h);
+
+        setTimeout(()=>{
+            h.remove();
+        },6000);
+    }
+}
+
+
+/* Add rise animation dynamically */
+
+const style=document.createElement("style");
+
+style.innerHTML=`
+
+@keyframes rise{
+
+    from{
+        transform:translateY(0) rotate(0);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+`;
+
+document.head.appendChild(style);
+
+
+/* =====================================================
+   FINAL CELEBRATION
+===================================================== */
+
+function celebrate(){
+
+    createHearts(80);
+
+    setTimeout(()=>{
+
+        alert(
+            "🎂💜 HAPPY BIRTHDAY JAHN!!! 💜🎂\\n\\n" +
+            "JAHN.EXE HAS ENTERED ANOTHER YEAR. ✨"
+        );
+
+    },700);
+
+}
+
+
+/* =====================================================
+   SCROLL REVEALS
+===================================================== */
+
+const observer=
+    new IntersectionObserver(
+
+        entries=>{
+
+            entries.forEach(entry=>{
+
+                if(entry.isIntersecting){
+
+                    entry.target.classList.add("visible");
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold:.15
+        }
+
+    );
+
+
+document.querySelectorAll(".reveal")
+    .forEach(el=>observer.observe(el));
+
+
+
+/* =====================================================
+   GENERATED BIRTHDAY MUSIC
+   NO AUDIO FILE NEEDED
+===================================================== */
+
+let audioContext;
+let musicPlaying=false;
+let musicTimer;
+
+const notes={
+
+    C4:261.63,
+    D4:293.66,
+    E4:329.63,
+    G4:392.00,
+    A4:440.00,
+    C5:523.25,
+    D5:587.33,
+    E5:659.25
+
+};
+
+const melody=[
+
+    ["C4",.25],
+    ["E4",.25],
+    ["G4",.25],
+    ["C5",.5],
+
+    ["A4",.25],
+    ["G4",.25],
+    ["E4",.25],
+    ["D4",.5],
+
+    ["C4",.25],
+    ["E4",.25],
+    ["G4",.25],
+    ["A4",.5],
+
+    ["G4",.25],
+    ["E4",.25],
+    ["D4",.25],
+    ["C4",.75]
+
+];
+
+let noteIndex=0;
+
+
+function playNote(){
+
+    if(!musicPlaying) return;
+
+    const now=
+        audioContext.currentTime;
+
+    const osc=
+        audioContext.createOscillator();
+
+    const gain=
+        audioContext.createGain();
+
+    osc.type="sine";
+
+    osc.frequency.value=
+        notes[melody[noteIndex][0]];
+
+    gain.gain.setValueAtTime(
+        0.0001,
+        now
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.09,
+        now+.03
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        now+melody[noteIndex][1]
+    );
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.start(now);
+
+    osc.stop(
+        now+melody[noteIndex][1]+.03
+    );
+
+    noteIndex++;
+
+    if(noteIndex>=melody.length){
+        noteIndex=0;
+    }
+
+    musicTimer=setTimeout(
+        playNote,
+        melody[noteIndex][1]*1000
+    );
+
+}
+
+
+function toggleMusic(){
+
+    const status=
+        document.getElementById("musicStatus");
+
+    if(!audioContext){
+
+        audioContext=
+            new(
+                window.AudioContext ||
+                window.webkitAudioContext
+            )();
+
+    }
+
+    if(!musicPlaying){
+
+        musicPlaying=true;
+
+        status.innerText="🎵 Music: ON";
+
+        playNote();
+
+    }else{
+
+        musicPlaying=false;
+
+        clearTimeout(musicTimer);
+
+        status.innerText="🎵 Music: OFF";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+```
